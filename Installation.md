@@ -55,7 +55,21 @@ Now you can use the library using
 </ol>
 
 # Compiling the source code
-If you need to compile the source code yourself, create a folder '\liblec' and clone the repository into it such that it resides in 'liblec\lecui'. Open the Microsoft Visual Studio Solution file liblec\lecui\lecui.sln. Select Build -> Batch Build, then select the desired configurations of the given four:
+Below is what you need to know if you need to compile the source code yourself:
+
+## Compile-time Dependencies
+The library has the following compile-time dependencies:
+#### boost C++ libraries
+   * assumes boost 1.72 prebuilt binaries are in C:\local\libs\boost_1_72_0
+   * download prebuilt boost binaries [here](https://sourceforge.net/projects/boost/files/boost-binaries/)
+   * For example, the binaries for boost 1.72 are [here](https://sourceforge.net/projects/boost/files/boost-binaries/1.72.0/)
+   * For Microsoft Visual Studio 2019 you can download the file boost_1_72_0-msvc-14.2-64.exe (64 bit) and boost_1_72_0-msvc-14.2-32.exe (32 bit).
+   * if the boost c++ library is installed elsewhere you will need to change the Microsoft Visual Studio project
+properties under Properties - C/C++ - General - Additional Include Directories and also under
+Properties - Linker - General - Additional Library Directories.
+
+## Building
+Create a folder '\liblec' and clone the repository into it such that it resides in 'liblec\lecui'. Open the Microsoft Visual Studio Solution file liblec\lecui\lecui.sln. Select Build -> Batch Build, then select the desired configurations of the given four:
 1. Debug x86
 2. Relese x86 (32 bit Release Build)
 3. Debug x64
