@@ -6,3 +6,6 @@ easy to maintain applications. It is part of the [liblec libraries](https://gith
 To start using the library you need to either use the prebuilt binaries or compile the source code yourself.
 * Using the prebuilt binaries
 * Compiling the source code
+
+## [Getting Started](https://github.com/alecmus/lecui/wiki/Getting-Started)
+From a minimalistic Hello World app to step by step instructions.
