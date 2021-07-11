@@ -1,1 +1,1 @@
-lecui - rapidly develop modern, efficient and easy to maintain C++ GUI applications for Windows.
+[lecui](https://github.com/alecmus/lecui) - rapidly develop modern, efficient and easy to maintain C++ GUI applications for Windows
