@@ -1,4 +1,4 @@
-# Using the prebuilt binaries
+## Using the prebuilt binaries
 Prebuilt binaries can be found [here](https://github.com/alecmus/lecui/releases).
 
 <ol>
@@ -54,10 +54,10 @@ Now you can use the library using
    </p>
 </ol>
 
-# Compiling the source code
+## Compiling the source code
 Below is what you need to know if you need to compile the source code yourself:
 
-## Compile-time Dependencies
+### Compile-time Dependencies
 The library has the following compile-time dependencies:
 #### boost C++ libraries
    * assumes boost 1.72 prebuilt binaries are in C:\local\libs\boost_1_72_0
@@ -68,7 +68,7 @@ The library has the following compile-time dependencies:
 properties under Properties - C/C++ - General - Additional Include Directories and also under
 Properties - Linker - General - Additional Library Directories.
 
-## Building
+### Building
 Create a folder '\liblec' and clone the repository into it such that it resides in 'liblec\lecui'. Open the Microsoft Visual Studio Solution file liblec\lecui\lecui.sln. Select Build -> Batch Build, then select the desired configurations of the given four:
 1. Debug x86
 2. Relese x86 (32 bit Release Build)
