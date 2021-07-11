@@ -1,4 +1,4 @@
-# Hello World
+## Hello World
 The smallest possible gui app is as follows:
 
 ```C++
@@ -15,7 +15,7 @@ The above code displays the following form:<br/><br/>
 
 Surely, it doesn't get easier than that!
 
-# Your First App
+## Your First App
 Below are step-by-step instructions on how to use the library to build a Windows gui app in C++.
 
 ### Inherit from the form base class
@@ -129,7 +129,7 @@ label()
   .rect().left(10.f).right(home.size().width - 10.f).top(10.f).bottom(30.f);
 ```
 
-## Make an instance of the class and show the form
+### Make an instance of the class and show the form
 
 We can instantiate our class and call the show() method as follows to display the form:
 
