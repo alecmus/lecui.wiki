@@ -32,7 +32,7 @@ The on_caption event is called when the form's caption receives an action (a cli
 form::on_caption([this]() { message("Form caption clicked!"); }, "Caption tooltip goes here");
 ```
 Things to note:
-* The handler is set through the .on_caption() in the form class.
+* The handler is set through the .on_caption() method in the form class.
 * The .on_caption() method takes two parameters, a lambda function and the tooltip text to be displayed when the mouse is hovered over the form caption.
 
 ### on_drop_files event
@@ -42,6 +42,8 @@ void on_start() override {
     on_drop_files([this](const std::string& file) { message("Receiving file: " + file); });
 }
 ```
+The on_drop_files() method takes only one parameter, a lambda function.
+
 The result:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/21.PNG?raw=true" alt="screenshot" width="500"/>
 
@@ -50,5 +52,6 @@ The on_receive_data event is called when data is sent from another lecui app usi
 ```C++
 on_receive_data([this](const std::string& data) { message("Data received: " + data); });
 ```
+Just like the on_drop_files() method, only one parameter is passed: a lambda function.
 The result:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/22.PNG?raw=true" alt="screenshot" width="500"/>
