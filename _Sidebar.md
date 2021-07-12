@@ -6,4 +6,5 @@
  + [Adding Containers](https://github.com/alecmus/lecui/wiki/Adding-Containers)
     + [page](https://github.com/alecmus/lecui/wiki/page)
     + [pane](https://github.com/alecmus/lecui/wiki/pane)
+    + [tab pane](https://github.com/alecmus/lecui/wiki/tab_pane)
 
