@@ -1,4 +1,7 @@
-Asynchronous event driven programming is at the heart of the lecui library. All widgets have various events that can be handled, e.g. the click event.
+Asynchronous event driven programming is at the heart of the lecui library. There are various kinds of events that can be handled.
+
+### Widget Events
+All widgets have various events that can be handled, e.g. the click event.
 
 To add an event handler to a widget we need to pass a lambda function to the relevant event property.
 
@@ -19,3 +22,16 @@ Things to note:
 * Action handlers are added through the .events() property
 * Action handlers are lambda functions
 * When a widget has no action handler it is <em>static</em>, i.e. it will not respond to mouse movements, tab key nativation etc. After an event handler it added the widget comes alive and becomes <em>active</em>, responding to input.
+
+### Form Events
+The form class has various events for which handlers can be defined.
+
+#### on_caption event
+The on_caption event is called when the form's caption receives an action (a click, enter key or space bar). The event is set through the .on_caption() method in the form class. This is best done in the on_initialize() method override.
+```C++
+on_caption([this]() { message("Form caption clicked!"); }, "Caption tooltip goes here");
+```
+Things to note:
+* The handler is set through the .on_caption() in the form class.
+* The .on_caption() method takes two parameters, a lambda function and the tooltip text to be displayed when the mouse is hovered over the form caption.
+
