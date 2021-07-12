@@ -60,3 +60,11 @@ The screenshot below shows the actual usable area of a pane (red line):<br/><br/
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/05.PNG?raw=true" alt="screenshot" width="780"/>
 
 Adding widgets to containers is discussed [here](https://github.com/alecmus/lecui/wiki/Adding-Widgets).
+
+## Changing a pane's appearance
+Changing a pane's appearance is as simply as editing it's properties. For example, to change the background color of the pane to white we can do this:
+```C++
+pane_one().color_fill({ 255, 255, 255, 255 });
+```
+
+To see all the properties that can be modified refer to the lecui [html documentation](https://alecmus.github.io/lecui) or the [in-code XML documentation for panes](https://github.com/alecmus/lecui/blob/master/containers/pane.h).
