@@ -29,9 +29,18 @@ The form class has various events for which handlers can be defined.
 #### on_caption event
 The on_caption event is called when the form's caption receives an action (a click, enter key or space bar). The event is set through the .on_caption() method in the form class. This is best done in the on_initialize() method override.
 ```C++
-on_caption([this]() { message("Form caption clicked!"); }, "Caption tooltip goes here");
+form::on_caption([this]() { message("Form caption clicked!"); }, "Caption tooltip goes here");
 ```
 Things to note:
 * The handler is set through the .on_caption() in the form class.
 * The .on_caption() method takes two parameters, a lambda function and the tooltip text to be displayed when the mouse is hovered over the form caption.
 
+#### on_drop_files event
+The on_drop_files event is called when files are dropped on the form through a drag and drop operation from the operating system's file system. This handler needs to be set in the override to the on_start() method. Refer to either the lecui [html documentation](https://alecmus.github.io/lecui) or the [in-code XML documentation](https://github.com/alecmus/lecui/blob/master/form.h) for more details.
+```C++
+void on_start() override {
+    on_drop_files([this](const std::string& file) { message("Receiving file: " + file); });
+}
+```
+The result:<br/><br/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/21.PNG?raw=true" alt="screenshot" width="500"/>
