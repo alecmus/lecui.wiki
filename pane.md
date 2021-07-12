@@ -58,3 +58,5 @@ Here are important facts about panes:
 
 The screenshot below shows the actual usable area of a pane (red line):<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/05.PNG?raw=true" alt="screenshot" width="780"/>
+
+Adding widgets to containers is discussed [here](https://github.com/alecmus/lecui/wiki/Adding-Widgets).
