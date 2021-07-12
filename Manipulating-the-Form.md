@@ -19,7 +19,7 @@ dim_.set_minimum({ 200, 200 });
 ```
 This makes a form with a size of 500x300 pixels. When the form is resized, the minimum allowed size if 200x200 pixels. If we do not specify this minimum size the library sets a default for us. It is recommended that you set this explicitly for maximum control over your design.
 
-It is generally a good idea to declare an in-class variable for this manipulation as shown in the code below.
+It is generally a good idea to declare an in-class variable for the manipulation classes as shown in the code below.
 ```C++
 #include <liblec/lecui/controls.h>
 #include <liblec/lecui/containers/page.h>
