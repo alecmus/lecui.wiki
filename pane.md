@@ -67,4 +67,7 @@ Changing a pane's appearance is as simply as editing it's properties. For exampl
 pane_one().color_fill({ 255, 255, 255, 255 });
 ```
 
+Adding that single line of code results in this form:<br/><br/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/10.PNG?raw=true" alt="screenshot" width="780"/>
+
 To see all the properties that can be modified refer to the lecui [html documentation](https://alecmus.github.io/lecui) or the [in-code XML documentation for panes](https://github.com/alecmus/lecui/blob/master/containers/pane.h).
