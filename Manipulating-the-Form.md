@@ -14,8 +14,7 @@ bool on_initialize(std::string& error) override {
 To manipulate the form's size we need to use the dimensions class. It's found in the controls.h header.
 ```C++
 lecui::dimensions dim_(*this);
-dim_.set_size({ 500, 300 });
-dim_.set_minimum({ 200, 200 });
+dim_.set_size({ 500, 300 }).set_minimum({ 200, 200 });
 ```
 This makes a form with a size of 500x300 pixels. When the form is resized, the minimum allowed size if 200x200 pixels. If we do not specify this minimum size the library sets a default for us. It is recommended that you set this explicitly for maximum control over your design.
 
@@ -31,8 +30,9 @@ class sample_form : public lecui::form {
     lecui::dimensions dim_{ *this };
 
     bool on_initialize(std::string& error) override {
-        dim_.set_size({ 500, 300 });
-        dim_.set_minimum({ 200, 200 });
+        dim_
+            .set_size({ 500, 300 });
+            .set_minimum({ 200, 200 });
         return true;
     }
 
@@ -72,7 +72,8 @@ To manipulate the form's control buttons we need to use the controls class. It's
 
 ```C++
 lecui::controls ctrls_{ *this };
-ctrls_.allow_minimize(false);
-ctrls_.allow_resize(false);
+ctrls_
+    .allow_minimize(false)
+    .allow_resize(false);
 ```
 The .allow_minimize(false); line makes a form without a minimize button on the top right. The .allow_resize(false) makes a form that cannot be resized (and so does not have a maximize button on the top right).
