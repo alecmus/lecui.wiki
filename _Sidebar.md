@@ -4,4 +4,6 @@
 
 ## [🔰 Getting Started](https://github.com/alecmus/lecui/wiki/Getting-Started)
  + [Adding Containers](https://github.com/alecmus/lecui/wiki/Adding-Containers)
+    + [page](https://github.com/alecmus/lecui/wiki/page)
+    + [pane](https://github.com/alecmus/lecui/wiki/pane)
 
