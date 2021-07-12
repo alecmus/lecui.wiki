@@ -48,7 +48,7 @@ The result:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/21.PNG?raw=true" alt="screenshot" width="500"/>
 
 ### on_receive_data event
-The on_receive_data event is called when data is sent from another lecui app using the .send_data() method in the instance_management class.
+The on_receive_data event is called when data is sent from another lecui app using the .send_data() method in the instance_manager class.
 ```C++
 on_receive_data([this](const std::string& data) { message("Data received: " + data); });
 ```
