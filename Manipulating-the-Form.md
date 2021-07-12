@@ -90,5 +90,6 @@ apprnc_
     .shadow(false);
 ```
 In this code we set the form to the built-in dark theme (the default is light theme). We also remove the form's drop-shadow.
+
 The result:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/19.PNG?raw=true" alt="screenshot" width="500"/>
