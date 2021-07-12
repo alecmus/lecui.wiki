@@ -42,10 +42,11 @@ The code above displays the following form:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/02.PNG?raw=true" alt="screenshot" width="780"/>
 
 Here are important facts about pages:
-* Only one page can be displayed at a time using the .show() method in the page_manager class.
+* Only one page can be displayed at a time using the .show() method in the page_manager class. Each time the .show() method is called the previously visible page is hidden and the new one is displayed.
 * A page takes up the entire form except for the title-bar.
 * When the form is resized the page is resized as well to match the form's new size.
-* A page has neither a visible border nor background.
+* A page has neither a visible border nor a background.
+* When widgets overlap the page's visible area scroll bars kick in automatically.
 
 The diagram below shows the actual position of the page on the form by using a red line:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/03.PNG?raw=true" alt="screenshot" width="780"/>
