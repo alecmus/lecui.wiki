@@ -52,3 +52,62 @@ The diagram below shows the actual position of the page on the form by using a r
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/03.PNG?raw=true" alt="screenshot" width="780"/>
 
 Adding widgets to containers is discussed [here](https://github.com/alecmus/lecui/wiki/Adding-Widgets).
+
+## The lecui pane
+```C++
+#include <liblec/lecui/containers/pane.h>
+```
+The pane is a simple container that makes it easy to make layouts on a page. In the code below we shall add a pane to the page called "home" and we shall set the size of the pane to 300x300 pixels.
+
+```C++
+#include <liblec/lecui/containers/page.h>
+#include <liblec/lecui/containers/pane.h>
+using namespace liblec;
+
+class sample_form : public lecui::form {
+    lecui::page_manager page_man_{ *this };
+
+    bool on_layout(std::string& error) override {
+        auto& home = page_man_.add("home");
+
+        // add a pane to the "home page"
+        lecui::containers::pane_builder pane_one(home, "pane_one");
+        pane_one().rect().width(300.f).height(300.f);
+
+        // add widgets to "pane_one" here
+
+        page_man_.show("home");
+        return true;
+    }
+
+public:
+    sample_form() :
+        form("Sample Form") {}
+};
+
+int main() {
+    sample_form form_;
+    std::string error;
+    if (!form_.show(error))
+        form_.message(error);
+    return 0;
+}
+```
+
+Things to note:
+1. The pane is added using the pane_builder
+2. The pane_builder class takes two parameters: the container to place the pane in and the unique alias of the pane.
+3. The pane properties are modified using the () overload, which is a terse way of calling the .specs() method of the pane_builder class.
+These two lines of code do exactly the same thing except that the first is more terse, and hence preferred:
+```C++
+pane_one().rect().width(300.f).height(300.f);
+pane_one().specs().rect().width(300.f).height(300.f);
+```
+4. The () overload and the .specs() method of the pane_builder return <em>a reference to the pane specs</em>.
+
+The code above displays the following form:<br/><br/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/04.PNG?raw=true" alt="screenshot" width="780"/>
+
+Here are important facts about panes:
+* panes, by default, have a feint background and light border. These can be manipulated as desired.
+* unlike pages, the usable area in a pane is less than the size of the pane itself. This is by design for aesthetic reasons and also ensures that when pane scroll bars kick in none of the pane's contents are masked.
