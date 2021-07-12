@@ -91,5 +91,61 @@ apprnc_
 ```
 In this code we set the form to the built-in dark theme (the default is light theme). We also remove the form's drop-shadow.
 
+### Putting it all together
+```C++
+#include <liblec/lecui/controls.h>
+#include <liblec/lecui/containers/page.h>
+#include <liblec/lecui/widgets/label.h>
+#include <liblec/lecui/appearance.h>
+using namespace liblec;
+
+class sample_form : public lecui::form {
+    lecui::page_manager page_man_{ *this };
+    lecui::dimensions dim_{ *this };
+    lecui::controls ctrls_{ *this };
+    lecui::appearance apprnc_{ *this };
+
+bool on_initialize(std::string& error) override {
+    dim_
+        .set_size({ 500, 300 })
+        .set_minimum({ 200, 200 });
+
+    ctrls_
+        .allow_minimize(false)
+        .allow_resize(false);
+
+    apprnc_
+        .theme(lecui::themes::dark)
+        .shadow(false);
+
+    return true;
+}
+
+    bool on_layout(std::string& error) override {
+        auto& home = page_man_.add("home");
+
+        lecui::widgets::label_builder label(home);
+        label()
+            .text("This is a simple label")
+            .rect({ 10.f, home.size().width - 10.f, 10.f, 30.f });
+
+        page_man_.show("home");
+        return true;
+    }
+
+public:
+    sample_form() :
+        form("Sample Form") {}
+};
+
+int main() {
+    sample_form form_;
+    std::string error;
+    if (!form_.show(error))
+        form_.message(error);
+    return 0;
+}
+```
+
 The result:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/19.PNG?raw=true" alt="screenshot" width="500"/>
