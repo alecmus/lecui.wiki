@@ -18,7 +18,7 @@ class sample_form : public lecui::form {
     bool on_layout(std::string& error) override {
         auto& home = page_man_.add("home");
 
-        // add widgets to the page "home" here
+        // add widgets to "home" page here
 
         page_man_.show("home");
         return true;
@@ -28,6 +28,26 @@ public:
     sample_form() :
         form("Sample Form") {}
 };
+
+int main() {
+    sample_form form_;
+    std::string error;
+    if (!form_.show(error))
+        form_.message(error);
+    return 0;
+}
 ```
+
+The code above displays the following form:<br/><br/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/02.PNG?raw=true" alt="screenshot" width="780"/>
+
+Here are important facts about pages:
+* Only one page can be displayed at a time using the .show() method in the page_manager class.
+* A page takes up the entire form except for the title-bar.
+* When the form is resized the page is resized as well to match the form's new size.
+* A page has neither a visible border nor background.
+
+The diagram below shows the actual position of the page on the form by using a red line:<br/><br/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/03.PNG?raw=true" alt="screenshot" width="780"/>
 
 Adding widgets to containers is discussed [here](https://github.com/alecmus/lecui/wiki/Adding-Widgets).
