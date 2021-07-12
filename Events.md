@@ -36,7 +36,7 @@ Things to note:
 * The .on_caption() method takes two parameters, a lambda function and the tooltip text to be displayed when the mouse is hovered over the form caption.
 
 ### on_drop_files event
-The on_drop_files event is called when files are dropped on the form through a drag and drop operation from the operating system's file system. This handler needs to be set in the override to the on_start() method. Refer to either the lecui [html documentation](https://alecmus.github.io/lecui) or the [in-code XML documentation](https://github.com/alecmus/lecui/blob/master/form.h) for more details.
+The on_drop_files event is called when files are dropped on the form through a drag and drop operation from the operating system's file system. This handler needs to be set in the override to the on_start() method, or later after the form is displayed. Calling it in the on_initialize() method will not work as the form wouldn't have been created by then. Refer to either the lecui [html documentation](https://alecmus.github.io/lecui) or the [in-code XML documentation](https://github.com/alecmus/lecui/blob/master/form.h) for more details.
 ```C++
 void on_start() override {
     on_drop_files([this](const std::string& file) { message("Receiving file: " + file); });
@@ -44,3 +44,11 @@ void on_start() override {
 ```
 The result:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/21.PNG?raw=true" alt="screenshot" width="500"/>
+
+### on_receive_data event
+The on_receive_data event is called when data is sent from another lecui app using the .send_data() method in the instance_management class.
+```C++
+on_receive_data([this](const std::string& data) { message("Data received: " + data); });
+```
+The result:<br/><br/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/22.PNG?raw=true" alt="screenshot" width="500"/>
