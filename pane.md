@@ -62,7 +62,7 @@ The screenshot below shows the actual usable area of a pane (red line):<br/><br/
 Adding widgets to containers is discussed [here](https://github.com/alecmus/lecui/wiki/Adding-Widgets).
 
 ### Changing a pane's appearance
-Changing a pane's appearance is as simply as editing it's properties. For example, to change the background color of the pane to white we can do this:
+Changing a pane's appearance is as simple as editing its properties. For example, to change the background color of the pane to white we can do this:
 ```C++
 pane_one().color_fill({ 255, 255, 255, 255 });
 ```
