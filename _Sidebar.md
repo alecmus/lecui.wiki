@@ -9,3 +9,4 @@
     + [tab pane](https://github.com/alecmus/lecui/wiki/tab_pane)
     + [group](https://github.com/alecmus/lecui/wiki/group)
  + [Adding Widgets](https://github.com/alecmus/lecui/wiki/Adding-Widgets)
+ + [Manipulating the Form](https://github.com/alecmus/lecui/wiki/Manipulating-the-Form)
