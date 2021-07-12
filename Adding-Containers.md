@@ -48,7 +48,7 @@ Here are important facts about pages:
 * A page has neither a visible border nor a background.
 * When widgets overlap the page's visible area scroll bars kick in automatically.
 
-The diagram below shows the actual position of the page on the form by using a red line:<br/><br/>
+The screenshot below shows the actual position of the page on the form(red line):<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/03.PNG?raw=true" alt="screenshot" width="780"/>
 
 Adding widgets to containers is discussed [here](https://github.com/alecmus/lecui/wiki/Adding-Widgets).
@@ -111,3 +111,6 @@ The code above displays the following form:<br/><br/>
 Here are important facts about panes:
 * panes, by default, have a feint background and light border. These can be manipulated as desired.
 * unlike pages, the usable area in a pane is less than the size of the pane itself. This is by design for aesthetic reasons and also ensures that when pane scroll bars kick in none of the pane's contents are masked.
+
+The screenshot below shows the actual usable area of a pane (red line):<br/><br/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/05.PNG?raw=true" alt="screenshot" width="780"/>
