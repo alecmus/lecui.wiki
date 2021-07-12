@@ -55,3 +55,15 @@ Things to note:
 
 The code above displays the following form:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/09.PNG?raw=true" alt="screenshot" width="780"/>
+
+### Changing a group's appearance
+Changing a group's appearance is as simple as editing its properties. For example, to leave only the border we can make it transparent by changing the alpha channel of the fill color as follows:
+```C++
+lecui::containers::group_builder group(home);
+group()
+    .widgets({ "my_label", "my_button" })
+    .color_fill().alpha(0);
+```
+
+The result is as follows:<br/><br/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/14.PNG?raw=true" alt="screenshot" width="780"/>
