@@ -1,15 +1,21 @@
+According to the [embedded XML documentation](https://github.com/alecmus/lecui/blob/master/controls.h), the best place to manipulate the form is in an override of the on_initialize() method.
+
+```C++
+bool on_initialize(std::string& error) override {
+    // manipulate form here
+    return true;
+}
+```
+
 ### Form Size
 ```C++
 #include <liblec/lecui/controls.h>
 ```
-To manipulate the form's size we need to use the dimensions class. It's found in the controls.h header. According to the [embedded XML documentation](https://github.com/alecmus/lecui/blob/master/controls.h), the best place to do this manipulation is in an override of the on_initialize() method.
+To manipulate the form's size we need to use the dimensions class. It's found in the controls.h header.
 ```C++
-bool on_initialize(std::string& error) override {
-    lecui::dimensions dim_(*this);
-    dim_.set_size({ 500, 300 });
-    dim_.set_minimum({ 200, 200 });
-    return true;
-}
+lecui::dimensions dim_(*this);
+dim_.set_size({ 500, 300 });
+dim_.set_minimum({ 200, 200 });
 ```
 This makes a form with a size of 500x300 pixels. When the form is resized, the minimum allowed size if 200x200 pixels. If we do not specify this minimum size the library sets a default for us. It is recommended that you set this explicitly for maximum control over your design.
 
@@ -22,13 +28,13 @@ using namespace liblec;
 
 class sample_form : public lecui::form {
     lecui::page_manager page_man_{ *this };
+    lecui::dimensions dim_{ *this };
 
-bool on_initialize(std::string& error) override {
-    lecui::dimensions dim_(*this);
-    dim_.set_size({ 500, 300 });
-    dim_.set_minimum({ 200, 200 });
-    return true;
-}
+    bool on_initialize(std::string& error) override {
+        dim_.set_size({ 500, 300 });
+        dim_.set_minimum({ 200, 200 });
+        return true;
+    }
 
     bool on_layout(std::string& error) override {
         auto& home = page_man_.add("home");
@@ -57,3 +63,16 @@ int main() {
 ```
 The result:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/18.PNG?raw=true" alt="screenshot" width="500"/>
+
+### Control Buttons
+```C++
+#include <liblec/lecui/controls.h>
+```
+To manipulate the form's control buttons we need to use the controls class. It's found in the controls.h header.
+
+```C++
+lecui::controls ctrls_{ *this };
+ctrls_.allow_minimize(false);
+ctrls_.allow_resize(false);
+```
+The .allow_minimize(false); line makes a form without a minimize button on the top right. The .allow_resize(false) makes a form that cannot be resized (and so does not have a maximize button on the top right).
