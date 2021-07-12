@@ -1,4 +1,3 @@
-## The lecui page
 ```C++
 #include <liblec/lecui/containers/page.h>
 ```
