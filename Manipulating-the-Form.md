@@ -31,7 +31,7 @@ class sample_form : public lecui::form {
 
     bool on_initialize(std::string& error) override {
         dim_
-            .set_size({ 500, 300 });
+            .set_size({ 500, 300 })
             .set_minimum({ 200, 200 });
         return true;
     }
@@ -77,3 +77,18 @@ ctrls_
     .allow_resize(false);
 ```
 The .allow_minimize(false); line makes a form without a minimize button on the top right. The .allow_resize(false) makes a form that cannot be resized (and so does not have a maximize button on the top right).
+
+### Appearance
+```C++
+#include <liblec/lecui/appearance.h>
+```
+To manipulate the form's appearance we use the appearance class in the appearance.h header.
+```C++
+lecui::appearance apprnc_{ *this };
+apprnc_
+    .theme(lecui::themes::dark)
+    .shadow(false);
+```
+In this code we set the form to the built-in dark theme (the default is light theme). We also remove the form's drop-shadow.
+The result:<br/><br/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/19.PNG?raw=true" alt="screenshot" width="500"/>
