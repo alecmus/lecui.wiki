@@ -150,4 +150,4 @@ int main() {
 The result:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/19.PNG?raw=true" alt="screenshot" width="500"/>
 
-To see all the form properties that can be manipulated refer to the lecui [html documentation](https://alecmus.github.io/lecui) or the [in-code XML documentation](https://github.com/alecmus/lecui/form.h).
+To see all the form properties that can be manipulated refer to the lecui [html documentation](https://alecmus.github.io/lecui) or the [in-code XML documentation](https://github.com/alecmus/lecui/blob/master/form.h).
