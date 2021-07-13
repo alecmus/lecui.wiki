@@ -10,14 +10,14 @@ We add a page to the form by calling the .add() method of the page_manager class
 using namespace liblec;
 
 class sample_form : public lecui::form {
-    lecui::page_manager page_man_{ *this };
+    lecui::page_manager _page_man{ *this };
 
     bool on_layout(std::string& error) override {
-        auto& home = page_man_.add("home");
+        auto& home = _page_man.add("home");
 
         // add widgets to "home" page here
 
-        page_man_.show("home");
+        _page_man.show("home");
         return true;
     }
 
@@ -27,10 +27,10 @@ public:
 };
 
 int main() {
-    sample_form form_;
+    sample_form form;
     std::string error;
-    if (!form_.show(error))
-        form_.message(error);
+    if (!form.show(error))
+        form.message(error);
     return 0;
 }
 ```
