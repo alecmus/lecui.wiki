@@ -13,8 +13,8 @@ bool on_initialize(std::string& error) override {
 ```
 To manipulate the form's size we need to use the dimensions class. It's found in the controls.h header.
 ```C++
-lecui::dimensions dim_(*this);
-dim_.set_size({ 500, 300 }).set_minimum({ 200, 200 });
+lecui::dimensions _dim(*this);
+_dim.set_size({ 500, 300 }).set_minimum({ 200, 200 });
 ```
 This makes a form with a size of 500x300 pixels. When the form is resized, the minimum allowed size if 200x200 pixels. If we do not specify this minimum size the library sets a default for us. It is recommended that you set this explicitly for maximum control over your design.
 
@@ -26,25 +26,25 @@ It is generally a good idea to declare an in-class variable for the manipulation
 using namespace liblec;
 
 class sample_form : public lecui::form {
-    lecui::page_manager page_man_{ *this };
-    lecui::dimensions dim_{ *this };
+    lecui::page_manager _page_man{ *this };
+    lecui::dimensions _dim{ *this };
 
     bool on_initialize(std::string& error) override {
-        dim_
+        _dim
             .set_size({ 500, 300 })
             .set_minimum({ 200, 200 });
         return true;
     }
 
     bool on_layout(std::string& error) override {
-        auto& home = page_man_.add("home");
+        auto& home = _page_man.add("home");
 
         lecui::widgets::label_builder label(home);
         label()
             .text("This is a simple label")
             .rect({ 10.f, home.size().width - 10.f, 10.f, 30.f });
 
-        page_man_.show("home");
+        _page_man.show("home");
         return true;
     }
 
@@ -54,10 +54,10 @@ public:
 };
 
 int main() {
-    sample_form form_;
+    sample_form form;
     std::string error;
-    if (!form_.show(error))
-        form_.message(error);
+    if (!form.show(error))
+        form.message(error);
     return 0;
 }
 ```
@@ -71,10 +71,10 @@ The result:<br/><br/>
 To manipulate the form's control buttons we need to use the controls class. It's found in the controls.h header.
 
 ```C++
-lecui::controls ctrls_{ *this };
-ctrls_
-    .allow_minimize(false)
-    .allow_resize(false);
+lecui::controls _ctrls{ *this };
+_ctrls
+   .allow_minimize(false)
+   .allow_resize(false);
 ```
 The .allow_minimize(false); line makes a form without a minimize button on the top right. The .allow_resize(false) makes a form that cannot be resized (and so does not have a maximize button on the top right).
 
@@ -84,8 +84,8 @@ The .allow_minimize(false); line makes a form without a minimize button on the t
 ```
 To manipulate the form's appearance we use the appearance class in the appearance.h header.
 ```C++
-lecui::appearance apprnc_{ *this };
-apprnc_
+lecui::appearance _apprnc{ *this };
+_apprnc
     .theme(lecui::themes::dark)
     .shadow(false);
 ```
@@ -100,36 +100,36 @@ In this code we set the form to the built-in dark theme (the default is light th
 using namespace liblec;
 
 class sample_form : public lecui::form {
-    lecui::page_manager page_man_{ *this };
-    lecui::dimensions dim_{ *this };
-    lecui::controls ctrls_{ *this };
-    lecui::appearance apprnc_{ *this };
+    lecui::page_manager _page_man{ *this };
+    lecui::dimensions _dim{ *this };
+    lecui::controls _ctrls{ *this };
+    lecui::appearance _apprnc{ *this };
 
-bool on_initialize(std::string& error) override {
-    dim_
-        .set_size({ 500, 300 })
-        .set_minimum({ 200, 200 });
+    bool on_initialize(std::string& error) override {
+        _dim
+            .set_size({ 500, 300 })
+            .set_minimum({ 200, 200 });
 
-    ctrls_
-        .allow_minimize(false)
-        .allow_resize(false);
+        _ctrls
+            .allow_minimize(false)
+            .allow_resize(false);
 
-    apprnc_
-        .theme(lecui::themes::dark)
-        .shadow(false);
+        _apprnc
+            .theme(lecui::themes::dark)
+            .shadow(false);
 
-    return true;
-}
+        return true;
+    }
 
     bool on_layout(std::string& error) override {
-        auto& home = page_man_.add("home");
+        auto& home = _page_man.add("home");
 
         lecui::widgets::label_builder label(home);
         label()
             .text("This is a simple label")
             .rect({ 10.f, home.size().width - 10.f, 10.f, 30.f });
 
-        page_man_.show("home");
+        _page_man.show("home");
         return true;
     }
 
@@ -139,10 +139,10 @@ public:
 };
 
 int main() {
-    sample_form form_;
+    sample_form form;
     std::string error;
-    if (!form_.show(error))
-        form_.message(error);
+    if (!form.show(error))
+        form.message(error);
     return 0;
 }
 ```
