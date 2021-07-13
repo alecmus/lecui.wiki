@@ -2,11 +2,9 @@
 The smallest possible gui app is as follows:
 
 ```C++
-#include <liblec/lecui/form.h>
-
 int main() {
-	liblec::lecui::form("Form").message("Hello world!");
-	return 0;
+    liblec::lecui::form("Form").message("Hello world!");
+    return 0;
 }
 ```
 
@@ -28,8 +26,8 @@ using namespace liblec;
 
 class sample_form : public lecui::form {
 public:
-  sample_form() :
-    form("Sample Form") {}
+    sample_form() :
+        form("Sample Form") {}
 };
 ```
 
@@ -42,13 +40,13 @@ The on_layout method is where we add content to the form.
 using namespace liblec;
 
 class sample_form : public lecui::form {
-  bool on_layout(std::string& error) override {
-    return true;
-  }
+    bool on_layout(std::string& error) override {
+        return true;
+    }
 
 public:
-  sample_form() :
-    form("Sample Form") {}
+    sample_form() :
+        form("Sample Form") {}
 };
 ```
 
@@ -65,17 +63,17 @@ Content can only be added to containers, and only two containers can be added di
 using namespace liblec;
 
 class sample_form : public lecui::form {
-  lecui::page_manager page_man_{ *this };
+    lecui::page_manager _page_man{ *this };
 
-  bool on_layout(std::string& error) override {
-    auto& home = page_man_.add("home");
-    page_man_.show("home");
-    return true;
-  }
+    bool on_layout(std::string& error) override {
+        auto& home = _page_man.add("home");
+        _page_man.show("home");
+        return true;
+    }
 
 public:
-  sample_form() :
-    form("Sample Form") {}
+    sample_form() :
+        form("Sample Form") {}
 };
 ```
 
@@ -95,23 +93,23 @@ Widgets can be added to any container using the widget's builder class. We will 
 using namespace liblec;
 
 class sample_form : public lecui::form {
-  lecui::page_manager page_man_{ *this };
+    lecui::page_manager _page_man{ *this };
 
-  bool on_layout(std::string& error) override {
-    auto& home = page_man_.add("home");
+    bool on_layout(std::string& error) override {
+        auto& home = _page_man.add("home");
 
-    lecui::widgets::label_builder label(home);
-    label.specs()
-      .text("This is a simple label")
-      .rect({ 10.f, home.size().width - 10.f, 10.f, 30.f });
+        lecui::widgets::label_builder label(home);
+        label.specs()
+            .text("This is a simple label")
+            .rect({ 10.f, home.size().width - 10.f, 10.f, 30.f });
 
-    page_man_.show("home");
-    return true;
-  }
+        _page_man.show("home");
+        return true;
+    }
 
 public:
-  sample_form() :
-    form("Sample Form") {}
+    sample_form() :
+        form("Sample Form") {}
 };
 ```
 
@@ -135,11 +133,11 @@ We can instantiate our class and call the show() method as follows to display th
 
 ```C++
 int main() {
-	sample_form form_;
-	std::string error;
-	if (!form_.show(error))
-		form_.message(error);
-	return 0;
+    sample_form form;
+    std::string error;
+    if (!form.show(error))
+        form.message(error);
+    return 0;
 }
 ```
 
