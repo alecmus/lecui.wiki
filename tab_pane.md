@@ -9,10 +9,10 @@ The tab pane is a container much like the [pane](https://github.com/alecmus/lecu
 using namespace liblec;
 
 class sample_form : public lecui::form {
-    lecui::page_manager page_man_{ *this };
+    lecui::page_manager _page_man{ *this };
 
     bool on_layout(std::string& error) override {
-        auto& home = page_man_.add("home");
+        auto& home = _page_man.add("home");
 
         // add a tab pane to the "home page"
         lecui::containers::tab_pane_builder pane_one(home, "tab_pane");
@@ -20,7 +20,7 @@ class sample_form : public lecui::form {
 
         // add tabs to "tab_pane" here
 
-        page_man_.show("home");
+        _page_man.show("home");
         return true;
     }
 
@@ -30,10 +30,10 @@ public:
 };
 
 int main() {
-    sample_form form_;
+    sample_form form;
     std::string error;
-    if (!form_.show(error))
-        form_.message(error);
+    if (!form.show(error))
+        form.message(error);
     return 0;
 }
 ```
@@ -58,10 +58,10 @@ To add tabs, we use the tab_builder.
 using namespace liblec;
 
 class sample_form : public lecui::form {
-    lecui::page_manager page_man_{ *this };
+    lecui::page_manager _page_man{ *this };
 
     bool on_layout(std::string& error) override {
-        auto& home = page_man_.add("home");
+        auto& home = _page_man.add("home");
 
         // add a tab pane to the "home page"
         lecui::containers::tab_pane_builder tab_pane(home, "tab_pane");
@@ -75,7 +75,7 @@ class sample_form : public lecui::form {
         // select the default tab
         tab_pane.select("First");
 
-        page_man_.show("home");
+        _page_man.show("home");
         return true;
     }
 
@@ -85,10 +85,10 @@ public:
 };
 
 int main() {
-    sample_form form_;
+    sample_form form;
     std::string error;
-    if (!form_.show(error))
-        form_.message(error);
+    if (!form.show(error))
+        form.message(error);
     return 0;
 }
 ```
