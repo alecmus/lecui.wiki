@@ -6,7 +6,7 @@ Widgets can be added to all the containers available in the library, with a few 
 To add a widget directly to a page we simply pass the reference to the page as a parameter to the widget's builder:
 
 ```C++
-auto& home = page_man_.add("home");
+auto& home = _page_man.add("home");
 lecui::widgets::label_builder label(home);
 ```
 
@@ -38,10 +38,10 @@ Let's place the full code here and show how the result looks:
 using namespace liblec;
 
 class sample_form : public lecui::form {
-    lecui::page_manager page_man_{ *this };
+    lecui::page_manager _page_man{ *this };
 
     bool on_layout(std::string& error) override {
-        auto& home = page_man_.add("home");
+        auto& home = _page_man.add("home");
 
         // add a pane to the "home page"
         lecui::containers::pane_builder pane_one(home, "pane_one");
@@ -53,7 +53,7 @@ class sample_form : public lecui::form {
             .text("This is a simple label and it's in a pane and we're going to make it long deliberately")
             .rect({ 0.f, pane_one.get().size().width, 0.f, 20.f });
 
-        page_man_.show("home");
+        _page_man.show("home");
         return true;
     }
 
@@ -63,10 +63,10 @@ public:
 };
 
 int main() {
-    sample_form form_;
+    sample_form form;
     std::string error;
-    if (!form_.show(error))
-        form_.message(error);
+    if (!form.show(error))
+        form.message(error);
     return 0;
 }
 ```
@@ -97,10 +97,10 @@ Widgets can be added to a tab by using the tab_builder's .get() method in much t
 using namespace liblec;
 
 class sample_form : public lecui::form {
-    lecui::page_manager page_man_{ *this };
+    lecui::page_manager _page_man{ *this };
 
     bool on_layout(std::string& error) override {
-        auto& home = page_man_.add("home");
+        auto& home = _page_man.add("home");
 
         // add a tab pane to the "home page"
         lecui::containers::tab_pane_builder tab_pane(home, "tab_pane");
@@ -121,7 +121,7 @@ class sample_form : public lecui::form {
         // select the default tab
         tab_pane.select("First");
 
-        page_man_.show("home");
+        _page_man.show("home");
         return true;
     }
 
@@ -131,10 +131,10 @@ public:
 };
 
 int main() {
-    sample_form form_;
+    sample_form form;
     std::string error;
-    if (!form_.show(error))
-        form_.message(error);
+    if (!form.show(error))
+        form.message(error);
     return 0;
 }
 ```
