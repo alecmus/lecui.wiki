@@ -13,3 +13,4 @@
  + [Events](https://github.com/alecmus/lecui/wiki/Events)
     + [Widget Events](https://github.com/alecmus/lecui/wiki/Events#Widget-Events)
     + [Form Events](https://github.com/alecmus/lecui/wiki/Events#Form-Events)
+ + [Instance Management](https://github.com/alecmus/lecui/wiki/Instance-Management)
