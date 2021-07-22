@@ -102,8 +102,14 @@ The code above displays the following form:<br/><br/>
 3. By default, none of the tabs are selected. To set the tab that is selected by default we need to use the .select() method of the tab_pane_builder class. The method takes only one parameter: the name of the tab.
 4. Tabs don't use aliases they use names because, unlike aliases, the tab's name is the text that is actually displayed on the tab.
 
-The screenshot below shows the actual usable area of each tab (red line). The reason for this is as explained for regular [panes](https://github.com/alecmus/lecui/wiki/pane):<br/><br/>
+The screenshot below shows the actual usable area of each tab (red line) when using the defaults. The reason for this is as explained for regular [panes](https://github.com/alecmus/lecui/wiki/pane):<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/08.PNG?raw=true" alt="screenshot" width="780"/>
+
+To change the size of the usable area set the content_margin parameter in the tab_pane_builder constructor to what you desire. For example, to make use all the space just set the parameter to 0.
+
+```C++
+lecui::containers::tab_pane_builder tab_pane(home, "tab_pane", 0.f);
+```
 
 Widgets can then be added to each of the tabs the same way they are added to any container. Also note that other containers can be added as well to virtually any depth that the computer's memory allows.
 
