@@ -24,7 +24,7 @@ label()
     .text("This is a simple label and it's in a pane")
     .rect()
     .width(pane_one.get().size().get_width())
-    .height(20);
+    .height(20.f);
 ```
 
 Things to note:
@@ -55,7 +55,7 @@ class sample_form : public lecui::form {
             .text("This is a simple label and it's in a pane and we're going to make it long deliberately")
             .rect()
             .width(pane_one.get().size().get_width())
-            .height(20);
+            .height(20.f);
 
         _page_man.show("home");
         return true;
@@ -84,7 +84,9 @@ Things to note:
 lecui::widgets::label_builder label(pane_one.get(), "my_label");
 label()
     .text("This is a simple label and it's in a pane and we're going to make it long deliberately")
-    .rect({ 0.f, 500.f, 0.f, 20.f });
+    .rect()
+    .width(500.f)
+    .height(20.f);
 ```
 
 The result:<br/><br/>
