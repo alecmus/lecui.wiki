@@ -19,7 +19,11 @@ class sample_form : public lecui::form {
         lecui::widgets::label_builder label(home, "my_label");
         label()
             .text("This is a simple label and we shall group it with a button")
-            .rect({ 10.f, home.size().width - 10.f, 10.f, 30.f });
+            .rect(lecui::rect()
+                .left(10.f)
+                .right(home.size().get_width() - 10.f)
+                .top(10.f)
+                .height(20.f));
 
         lecui::widgets::button_builder button(home, "my_button");
         button().text("Button")
@@ -36,7 +40,6 @@ public:
     sample_form() :
         form("Sample Form") {}
 };
-
 
 int main() {
     sample_form form;
