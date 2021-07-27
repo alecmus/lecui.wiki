@@ -9,7 +9,11 @@ To add an event handler to a widget we need to pass a lambda function to the rel
 lecui::widgets::label_builder label(home);
 label()
     .text("This is a simple label")
-    .rect({ 10.f, home.size().width - 10.f, 10.f, 30.f })
+    .rect(lecui::rect()
+        .left(10.f)
+        .right(home.size().get_width() - 10.f)
+        .top(10.f)
+        .bottom(30.f))
     .events().action = [this]() { message("Label event handler called!"); };
 ```
 
