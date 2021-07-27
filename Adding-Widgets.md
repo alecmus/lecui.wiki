@@ -119,7 +119,9 @@ class sample_form : public lecui::form {
         lecui::widgets::label_builder label(tab_one.get(), "my_label");
         label()
             .text("This is a simple label. We've placed it in a tab and it is long, deliberately")
-            .rect({ 0.f, 500.f, 0.f, 20.f });
+            .rect()
+            .width(500.f)
+            .height(20.f);
 
         lecui::containers::tab_builder tab_two(tab_pane, "Second");
         lecui::containers::tab_builder tab_three(tab_pane, "Third");
