@@ -112,8 +112,8 @@ class sample_form : public lecui::form {
 
     bool on_initialize(std::string& error) override {
         _dim
-            .set_size({ 500, 300 })
-            .set_minimum({ 200, 200 });
+            .set_size(lecui::size().width(500.f).height(300.f))
+            .set_minimum(lecui::size().width(200.f).height(200.f));
 
         _ctrls
             .allow_minimize(false)
@@ -132,7 +132,11 @@ class sample_form : public lecui::form {
         lecui::widgets::label_builder label(home);
         label()
             .text("This is a simple label")
-            .rect({ 10.f, home.size().width - 10.f, 10.f, 30.f });
+            .rect()
+            .left(10.f)
+            .right(home.size().get_width() - 10.f)
+            .top(10.f)
+            .bottom(30.f);
 
         _page_man.show("home");
         return true;
