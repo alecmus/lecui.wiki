@@ -22,7 +22,9 @@ pane_one().rect().width(300.f).height(300.f);
 lecui::widgets::label_builder label(pane_one.get(), "my_label");
 label()
     .text("This is a simple label and it's in a pane")
-    .rect({ 0.f, pane_one.get().size().width, 0.f, 20.f });
+    .rect()
+    .width(pane_one.get().size().get_width())
+    .height(20);
 ```
 
 Things to note:
