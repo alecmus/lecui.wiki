@@ -53,7 +53,9 @@ class sample_form : public lecui::form {
         lecui::widgets::label_builder label(pane_one.get(), "my_label");
         label()
             .text("This is a simple label and it's in a pane and we're going to make it long deliberately")
-            .rect({ 0.f, pane_one.get().size().width, 0.f, 20.f });
+            .rect()
+            .width(pane_one.get().size().get_width())
+            .height(20);
 
         _page_man.show("home");
         return true;
