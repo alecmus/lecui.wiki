@@ -14,7 +14,8 @@ bool on_initialize(std::string& error) override {
 To manipulate the form's size we need to use the dimensions class. It's found in the controls.h header.
 ```C++
 lecui::dimensions _dim(*this);
-_dim.set_size({ 500, 300 }).set_minimum({ 200, 200 });
+_dim.set_size(lecui::size().width(500.f).height(300.f))
+    .set_minimum(lecui::size().width(200.f).height(200.f));
 ```
 This makes a form with a size of 500x300 pixels. When the form is resized, the minimum allowed size if 200x200 pixels. If we do not specify this minimum size the library sets a default for us. It is recommended that you set this explicitly for maximum control over your design.
 
@@ -31,8 +32,8 @@ class sample_form : public lecui::form {
 
     bool on_initialize(std::string& error) override {
         _dim
-            .set_size({ 500, 300 })
-            .set_minimum({ 200, 200 });
+            .set_size(lecui::size().width(500.f).height(300.f))
+            .set_minimum(lecui::size().width(200.f).height(200.f));
         return true;
     }
 
@@ -42,7 +43,11 @@ class sample_form : public lecui::form {
         lecui::widgets::label_builder label(home);
         label()
             .text("This is a simple label")
-            .rect({ 10.f, home.size().width - 10.f, 10.f, 30.f });
+            .rect()
+            .left(10.f)
+            .right(home.size().get_width() - 10.f)
+            .top(10.f)
+            .bottom(30.f);
 
         _page_man.show("home");
         return true;
