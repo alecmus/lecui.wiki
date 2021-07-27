@@ -68,8 +68,20 @@ Adding widgets to containers is discussed [here](https://github.com/alecmus/lecu
 ### Changing a pane's appearance
 Changing a pane's appearance is as simple as editing its properties. For example, to change the background color of the pane to white we can do this:
 ```C++
-pane_one().color_fill(lecui::color().red(255).green(255).blue(255));
+pane_one().color_fill(lecui::color()
+   .red(255)
+   .green(255)
+   .blue(255));
 ```
+or, alternatively
+```C++
+pane_one().color_fill()
+   .red(255)
+   .green(255)
+   .blue(255)
+   .alpha(255);
+```
+Note that we do not need to specify the alpha value in the former as we're creating a new color object and all color objects are initialized with an opaque alpha channel (set to 255).
 
 Adding that single line of code results in this form:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/10.PNG?raw=true" alt="screenshot" width="780"/>
