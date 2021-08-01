@@ -7,10 +7,10 @@ We add a page to the form by calling the .add() method of the page_manager class
 
 ```C++
 #include <liblec/lecui/containers/page.h>
-using namespace liblec;
+using namespace liblec::lecui;
 
-class sample_form : public lecui::form {
-    lecui::page_manager _page_man{ *this };
+class sample_form : public form {
+    page_manager _page_man{ *this };
 
     bool on_layout(std::string& error) override {
         auto& home = _page_man.add("home");
