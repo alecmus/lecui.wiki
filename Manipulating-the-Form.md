@@ -24,24 +24,24 @@ It is generally a good idea to declare an in-class variable for the manipulation
 #include <liblec/lecui/controls.h>
 #include <liblec/lecui/containers/page.h>
 #include <liblec/lecui/widgets/label.h>
-using namespace liblec;
+using namespace liblec::lecui;
 
-class sample_form : public lecui::form {
-    lecui::page_manager _page_man{ *this };
-    lecui::dimensions _dim{ *this };
+class sample_form : public form {
+    page_manager _page_man{ *this };
+    dimensions _dim{ *this };
 
     bool on_initialize(std::string& error) override {
         _dim
-            .set_size(lecui::size().width(500.f).height(300.f))
-            .set_minimum(lecui::size().width(200.f).height(200.f));
+            .set_size(size().width(500.f).height(300.f))
+            .set_minimum(size().width(200.f).height(200.f));
         return true;
     }
 
     bool on_layout(std::string& error) override {
         auto& home = _page_man.add("home");
 
-        lecui::widgets::label_builder label(home);
-        label()
+        auto& label = widgets::label::add(home);
+        label
             .text("This is a simple label")
             .rect()
             .left(10.f)
@@ -102,25 +102,25 @@ In this code we set the form to the built-in dark theme (the default is light th
 #include <liblec/lecui/containers/page.h>
 #include <liblec/lecui/widgets/label.h>
 #include <liblec/lecui/appearance.h>
-using namespace liblec;
+using namespace liblec::lecui;
 
-class sample_form : public lecui::form {
-    lecui::page_manager _page_man{ *this };
-    lecui::dimensions _dim{ *this };
-    lecui::controls _ctrls{ *this };
-    lecui::appearance _apprnc{ *this };
+class sample_form : public form {
+    page_manager _page_man{ *this };
+    dimensions _dim{ *this };
+    controls _ctrls{ *this };
+    appearance _apprnc{ *this };
 
     bool on_initialize(std::string& error) override {
         _dim
-            .set_size(lecui::size().width(500.f).height(300.f))
-            .set_minimum(lecui::size().width(200.f).height(200.f));
+            .set_size(size().width(500.f).height(300.f))
+            .set_minimum(size().width(200.f).height(200.f));
 
         _ctrls
             .allow_minimize(false)
             .allow_resize(false);
 
         _apprnc
-            .theme(lecui::themes::dark)
+            .theme(themes::dark)
             .shadow(false);
 
         return true;
@@ -129,8 +129,8 @@ class sample_form : public lecui::form {
     bool on_layout(std::string& error) override {
         auto& home = _page_man.add("home");
 
-        lecui::widgets::label_builder label(home);
-        label()
+        auto& label = widgets::label::add(home);
+        label
             .text("This is a simple label")
             .rect()
             .left(10.f)
