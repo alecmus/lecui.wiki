@@ -78,8 +78,8 @@ The result:<br/><br/>
 Things to note:
 * The label is truncated because it's width was set  to be the same as the pane. So what happens if we choose to make it overlap the pane? Well, let's find out:
 ```C++
-// add label to "pane_one"
-lecui::widgets::label_builder label(pane_one.get(), "my_label");
+// add label to the pane
+auto& label = widgets::label::add(pane);
 label
     .text("This is a simple label and it's in a pane and we're going to make it long deliberately")
     .rect()
