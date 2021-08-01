@@ -6,10 +6,10 @@ All widgets have various events that can be handled, e.g. the click event.
 To add an event handler to a widget we need to pass a lambda function to the relevant event property.
 
 ```C++
-lecui::widgets::label_builder label(home);
-label()
+auto& label = widgets::label::add(home);
+label
     .text("This is a simple label")
-    .rect(lecui::rect()
+    .rect(rect()
         .left(10.f)
         .right(home.size().get_width() - 10.f)
         .top(10.f)
@@ -25,7 +25,7 @@ The result:<br/><br/>
 Things to note:
 * Action handlers are added through the .events() property
 * Action handlers are lambda functions
-* When a widget has no action handler it is <em>static</em>, i.e. it will not respond to mouse movements, tab key nativation etc. After an event handler it added the widget comes alive and becomes <em>active</em>, responding to input.
+* When a widget has no action handler it is <em>static</em>, i.e. it will not respond to mouse movements, tab key navigation etc. After an event handler it added the widget comes alive and becomes <em>active</em>, responding to input.
 
 ## Form Events
 The form class has various events for which handlers can be defined.
