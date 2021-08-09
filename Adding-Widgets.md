@@ -67,7 +67,7 @@ public:
 int main() {
     sample_form form;
     std::string error;
-    if (!form.show(error))
+    if (!form.create(error))
         form.message(error);
     return 0;
 }
@@ -138,7 +138,7 @@ public:
 int main() {
     sample_form form;
     std::string error;
-    if (!form.show(error))
+    if (!form.create(error))
         form.message(error);
     return 0;
 }
