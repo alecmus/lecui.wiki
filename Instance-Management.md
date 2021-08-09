@@ -19,7 +19,7 @@ public:
 int main() {
     sample_form form;
     std::string error;
-    if (!form.show(error))
+    if (!form.create(error))
         form.message(error);
     return 0;
 }
@@ -28,7 +28,7 @@ int main() {
 Things to note:
 * All we need to do to prevent multiple instances of the application is to declare an instance management class;
 * When a new instance is attempted it re-directs to the existing instance instead; bringing the existing form to the foreground and termination the creation of the new form;
-* The .show() method in the form class returns true as soon as the existing instance is called;
+* The .create() method in the form class returns true as soon as the existing instance is called;
 * A lecui application can only be uniquely identified using the instance GUID, not by having the same name, the same code, or the same icon :)
 
 ### Inter-process Communication
