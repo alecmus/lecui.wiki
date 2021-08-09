@@ -118,15 +118,15 @@ public:
 Things to note:
 The rect() method is used to specify the coordinates of the widget. Chaining is used here to set the left margin of the label to 10 pixels from the left side of the page.
 
-### Make an instance of the class and show the form
+### Make an instance of the class and create the form
 
-We can instantiate our class and call the show() method as follows to display the form:
+We can instantiate our class and call the create() method as follows to display the form:
 
 ```C++
 int main() {
     sample_form form;
     std::string error;
-    if (!form.show(error))
+    if (!form.create(error))
         form.message(error);
     return 0;
 }
@@ -136,6 +136,6 @@ The code above displays the following form:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/01.PNG?raw=true" alt="screenshot" width="780"/>
 
 Things to note:
-1. The show() method takes only one parameter, a string. If an error occurs it is written back to this string.
-2. The show() method returns a boolean. If the method is successful true is returned and if not false is returned (in which case error information will be available in the parameter we just mentioned).
+1. The create() method takes only one parameter, a string. If an error occurs it is written back to this string.
+2. The create() method returns a boolean. If the method is successful true is returned and if not false is returned (in which case error information will be available in the parameter we just mentioned).
 3. The message() method is used to display a message box to the user. It's a simple message box with an Ok button.
