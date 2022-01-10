@@ -39,18 +39,18 @@ int main() {
 ```
 
 Things to note:
-* The tab pane is added using the tab_pane_builder.
-* The tab_pane_builder class takes two parameters: the container to place the pane in and the unique alias of the pane.
+* The tab pane is added using the add() method of the tab_pane class.
+* The add() method takes three parameters: the container to place the tab pane in, the unique alias of the pane and the content margin (note that there are default values for the latter two).
 
 The code above displays the following form:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/06.PNG?raw=true" alt="screenshot" width="780"/>
 
 Here are important facts about tab panes:
 * tab panes, by default, share the same appearance as [panes](https://github.com/alecmus/lecui/wiki/pane) with one important difference: they have another smaller pane above them for tabs, as seen in the screenshot.
-* just like regular [panes](https://github.com/alecmus/lecui/wiki/pane), the usable area in a tab-pane is less than the size of the pane itself.
+* just like regular [panes](https://github.com/alecmus/lecui/wiki/pane), the usable area in a tab-pane is less than the size of the pane itself when using defaults (less by 10pixels all-round).
 * widgets cannot be added directly to the tab pane, they can only be added to tabs.
 
-To add tabs, we use the tab_builder.
+To add tabs, we use the add() method in the tab class.
 
 ```C++
 #include <liblec/lecui/containers/page.h>
@@ -95,18 +95,18 @@ int main() {
 Things to note:
 1. Tab panes can be added to any container, including panes and the tabs of other tab panes.
 2. Tabs can only be added to tab panes.
-2. The tab constructor takes two parameters: the tab pane and the name of the tab.
+3. The tab add() method takes two parameters: the tab pane and the name of the tab.
 
 The code above displays the following form:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/07.PNG?raw=true" alt="screenshot" width="780"/>
 
-3. By default, none of the tabs are selected. To set the tab that is selected by default we need to use the .selected() method of the tab pane class. The method takes only one parameter: the name of the tab.
-4. Tabs don't use aliases they use names because, unlike aliases, the tab's name is the text that is actually displayed on the tab.
+4. By default, none of the tabs are selected. To set the tab that is selected by default we need to use the .selected() method of the tab pane class. The method takes only one parameter: the name of the tab.
+5. Tabs don't use aliases they use names because, unlike aliases, the tab's name is the text that is actually displayed on the tab.
 
 The screenshot below shows the actual usable area of each tab (red line) when using the defaults. The reason for this is as explained for regular [panes](https://github.com/alecmus/lecui/wiki/pane):<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/08.PNG?raw=true" alt="screenshot" width="780"/>
 
-To change the size of the usable area set the content_margin parameter in the tab pane constructor to what you desire. For example, to make use all the space just set the parameter to 0.
+To change the size of the usable area set the content_margin parameter in the tab pane add() method to what you desire. For example, to make use all the space just set the parameter to 0.
 
 ```C++
 auto& tab_pane = containers::tab_pane::add(home, "", 0.f);
@@ -145,7 +145,7 @@ tab_pane
     .caption_orientation(containers::tab_pane::orientation::vertical);
 ```
 
-Note that we do not need the .caption_reserve() method here. However, adding the .caption_reserve() method anyway is generally a good idea as a failsafe measure in case the orientations are changed later.
+Note that we do not need the .caption_reserve() method here. However, adding the .caption_reserve() method anyway is generally a good idea as a failsafe measure in case the orientations are changed in later versions of your code or via some app settings.
 
 The result of adding those two lines of code is this form:<br/><br/>
 <img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/13.PNG?raw=true" alt="screenshot" width="780"/>
