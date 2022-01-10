@@ -58,4 +58,4 @@ on_receive_data([this](const std::string& data) { message("Data received: " + da
 ```
 Just like the on_drop_files() method, only one parameter is passed: a lambda function.
 The result:<br/><br/>
-<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/22.PNG?raw=true" alt="screenshot" width="415"/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/22.PNG?raw=true" alt="screenshot" width="408"/>
