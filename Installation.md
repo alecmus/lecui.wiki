@@ -6,7 +6,7 @@ Prebuilt binaries can be found [here](https://github.com/alecmus/lecui/releases)
    <li><p>
       Extract the content of the zip folder on your computer. The extract will have three sub-directories:
       <ul>
-         <li>bin - contains the binary files
+         <li>bin - contains the binary files (dlls)
          <li>lib - contains the static library files that accompany the dlls
          <li>include - contains the include files
       </ul>
@@ -35,7 +35,7 @@ Below is a description of the files under the /bin directory:
   </tr>
 </table>
 
-The files in the /bin directory are named after the respective dlls.
+The files in the /lib directory are named after the respective dlls.
 
    </p>
    <li><p>
