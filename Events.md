@@ -20,7 +20,7 @@ label
 Here we have added an action handler to the label. According to the [embedded XML documentation](https://github.com/alecmus/lecui/blob/master/widgets/widget.h) the handler is called when either the space bar or enter key is pressed, or if the widget is clicked.
 
 The result:<br/><br/>
-<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/20.PNG?raw=true" alt="screenshot" width="500"/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/20.PNG?raw=true" alt="screenshot" width="377"/>
 
 Things to note:
 * Action handlers are added through the .events() property
@@ -49,7 +49,7 @@ void on_start() override {
 The on_drop_files() method takes only one parameter, a lambda function.
 
 The result:<br/><br/>
-<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/21.PNG?raw=true" alt="screenshot" width="500"/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/21.PNG?raw=true" alt="screenshot" width="399"/>
 
 ### on_receive_data event
 The on_receive_data event is called when data is sent from another lecui app using the .send_data() method in the instance_manager class.
@@ -58,4 +58,4 @@ on_receive_data([this](const std::string& data) { message("Data received: " + da
 ```
 Just like the on_drop_files() method, only one parameter is passed: a lambda function.
 The result:<br/><br/>
-<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/22.PNG?raw=true" alt="screenshot" width="500"/>
+<img src="https://github.com/alecmus/files/blob/master/liblec/lecui/tutorial/22.PNG?raw=true" alt="screenshot" width="415"/>
