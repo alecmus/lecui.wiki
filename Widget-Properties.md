@@ -1,4 +1,4 @@
-All widget properties are set to default values when the widget is added using the respective widget's add() method. The properties can then be changed immediately after using the reference returned by the add() method. The widget properties can also be changed later in a different place in the application. Below we show both scenarios.
+All widget properties are set to default values when the widget is added using the respective widget's add() method. The properties can then be changed immediately after adding the widget by using the reference returned by the add() method. The widget properties can also be changed later in a different place in the application. Below we look at both scenarios.
 
 ### Soon After Creation
 
