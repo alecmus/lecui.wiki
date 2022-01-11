@@ -10,7 +10,6 @@ Kindly note that this wiki is under construction and is still in its early stage
 
 * the on_resize property of widgets and containers and how it can be used to make the user interface dynamic and responsive to changes in dimensions
 * creating widgets dynamically after the form has been created
-* modifying the properties of widgets at any other time after they are created (outside the on_layout() method)
 * closing widgets and containers explicitly
 * timers
 * the multi-page framework and how it can be used to make dynamic applications without the need for numerous dialog boxes
