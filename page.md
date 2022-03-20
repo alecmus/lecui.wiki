@@ -12,18 +12,18 @@ using namespace liblec::lecui;
 class sample_form : public form {
     page_manager _page_man{ *this };
 
-    bool on_layout(std::string& error) override {
-        auto& home = _page_man.add("home");
-
-        // add widgets to "home" page here
-
-        _page_man.show("home");
-        return true;
-    }
-
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().layout = [this](std::string& error) {
+            auto& home = _page_man.add("home");
+
+            // add widgets to "home" page here
+
+            _page_man.show("home");
+            return true;
+        };
+    }
 };
 
 int main() {
