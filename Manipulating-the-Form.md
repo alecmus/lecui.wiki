@@ -1,10 +1,10 @@
-According to the [embedded XML documentation](https://github.com/alecmus/lecui/blob/master/controls.h), the best place to manipulate the form is in an override of the on_initialize() method.
+According to the [embedded XML documentation](https://github.com/alecmus/lecui/blob/master/controls.h), the best place to manipulate the form is in the form's initialize event.
 
 ```C++
-bool on_initialize(std::string& error) override {
+events().initialize = [this](std::string& error) {
     // manipulate form here
     return true;
-}
+};
 ```
 
 ### Form Size
@@ -30,32 +30,32 @@ class sample_form : public form {
     page_manager _page_man{ *this };
     dimensions _dim{ *this };
 
-    bool on_initialize(std::string& error) override {
-        _dim
-            .set_size(size().width(500.f).height(300.f))
-            .set_minimum(size().width(200.f).height(200.f));
-        return true;
-    }
-
-    bool on_layout(std::string& error) override {
-        auto& home = _page_man.add("home");
-
-        auto& label = widgets::label::add(home);
-        label
-            .text("This is a simple label")
-            .rect()
-            .left(10.f)
-            .right(home.size().get_width() - 10.f)
-            .top(10.f)
-            .bottom(30.f);
-
-        _page_man.show("home");
-        return true;
-    }
-
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().initialize = [this](std::string& error) {
+            _dim
+                .set_size(size().width(500.f).height(300.f))
+                .set_minimum(size().width(200.f).height(200.f));
+            return true;
+        };
+
+        events().layout = [this](std::string& error) {
+            auto& home = _page_man.add("home");
+
+            auto& label = widgets::label::add(home);
+            label
+                .text("This is a simple label")
+                .rect()
+                .left(10.f)
+                .right(home.size().get_width() - 10.f)
+                .top(10.f)
+                .bottom(30.f);
+
+            _page_man.show("home");
+            return true;
+        };
+    }
 };
 
 int main() {
@@ -110,41 +110,41 @@ class sample_form : public form {
     controls _ctrls{ *this };
     appearance _apprnc{ *this };
 
-    bool on_initialize(std::string& error) override {
-        _dim
-            .set_size(size().width(500.f).height(300.f))
-            .set_minimum(size().width(200.f).height(200.f));
-
-        _ctrls
-            .allow_minimize(false)
-            .allow_resize(false);
-
-        _apprnc
-            .theme(themes::dark)
-            .shadow(false);
-
-        return true;
-    }
-
-    bool on_layout(std::string& error) override {
-        auto& home = _page_man.add("home");
-
-        auto& label = widgets::label::add(home);
-        label
-            .text("This is a simple label")
-            .rect()
-            .left(10.f)
-            .right(home.size().get_width() - 10.f)
-            .top(10.f)
-            .bottom(30.f);
-
-        _page_man.show("home");
-        return true;
-    }
-
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().initialize = [this](std::string& error) {
+            _dim
+                .set_size(size().width(500.f).height(300.f))
+                .set_minimum(size().width(200.f).height(200.f));
+
+            _ctrls
+                .allow_minimize(false)
+                .allow_resize(false);
+
+            _apprnc
+                .theme(themes::dark)
+                .shadow(false);
+
+            return true;
+        };
+
+        events().layout = [this](std::string& error) {
+            auto& home = _page_man.add("home");
+
+            auto& label = widgets::label::add(home);
+            label
+                .text("This is a simple label")
+                .rect()
+                .left(10.f)
+                .right(home.size().get_width() - 10.f)
+                .top(10.f)
+                .bottom(30.f);
+
+            _page_man.show("home");
+            return true;
+        };
+    }
 };
 
 int main() {
