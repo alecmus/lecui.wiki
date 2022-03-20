@@ -40,28 +40,28 @@ using namespace liblec::lecui;
 class sample_form : public form {
     page_manager _page_man{ *this };
 
-    bool on_layout(std::string& error) override {
-        auto& home = _page_man.add("home");
-
-        // add a pane to the "home page"
-        auto& pane = containers::pane::add(home);
-        pane.rect().width(300.f).height(300.f);
-
-        // add label to the pane
-        auto& label = widgets::label::add(pane);
-        label
-            .text("This is a simple label and it's in a pane")
-            .rect()
-            .width(pane.size().get_width())
-            .height(20.f);
-
-        _page_man.show("home");
-        return true;
-    }
-
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().layout = [this](std::string& error) {
+            auto& home = _page_man.add("home");
+
+            // add a pane to the "home page"
+            auto& pane = containers::pane::add(home);
+            pane.rect().width(300.f).height(300.f);
+
+            // add label to the pane
+            auto& label = widgets::label::add(pane);
+            label
+                .text("This is a simple label and it's in a pane")
+                .rect()
+                .width(pane.size().get_width())
+                .height(20.f);
+
+            _page_man.show("home");
+            return true;
+        };
+    }
 };
 
 int main() {
@@ -103,36 +103,36 @@ using namespace liblec::lecui;
 class sample_form : public form {
     page_manager _page_man{ *this };
 
-    bool on_layout(std::string& error) override {
-        auto& home = _page_man.add("home");
-
-        // add a tab pane to the "home page"
-        auto& tab_pane = containers::tab_pane::add(home);
-        tab_pane.rect().width(300.f).height(300.f);
-
-        // add tabs to "tab_pane" here
-        auto& tab_one = containers::tab::add(tab_pane, "First");
-
-        // add label to "tab_one"
-        auto& label = widgets::label::add(tab_one, "my_label");
-        label
-            .text("This is a simple label. We've placed it in a tab and it is long, deliberately")
-            .rect()
-            .width(500.f)
-            .height(20.f);
-
-        auto& tab_two = containers::tab::add(tab_pane, "Second");
-        auto& tab_three = containers::tab::add(tab_pane, "Third");
-
-        // select the default tab
-        tab_pane.selected("First");
-        _page_man.show("home");
-        return true;
-    }
-
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().layout = [this](std::string& error) {
+            auto& home = _page_man.add("home");
+
+            // add a tab pane to the "home page"
+            auto& tab_pane = containers::tab_pane::add(home);
+            tab_pane.rect().width(300.f).height(300.f);
+
+            // add tabs to "tab_pane" here
+            auto& tab_one = containers::tab::add(tab_pane, "First");
+
+            // add label to "tab_one"
+            auto& label = widgets::label::add(tab_one, "my_label");
+            label
+                .text("This is a simple label. We've placed it in a tab and it is long, deliberately")
+                .rect()
+                .width(500.f)
+                .height(20.f);
+
+            auto& tab_two = containers::tab::add(tab_pane, "Second");
+            auto& tab_three = containers::tab::add(tab_pane, "Third");
+
+            // select the default tab
+            tab_pane.selected("First");
+            _page_man.show("home");
+            return true;
+        };
+    }
 };
 
 int main() {
