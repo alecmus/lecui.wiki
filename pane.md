@@ -11,22 +11,22 @@ using namespace liblec::lecui;
 class sample_form : public form {
     page_manager _page_man{ *this };
 
-    bool on_layout(std::string& error) override {
-        auto& home = _page_man.add("home");
-
-        // add a pane to the "home page"
-        auto& pane = containers::pane::add(home);
-        pane.rect().width(300.f).height(300.f);
-
-        // add widgets to "pane" here
-
-        _page_man.show("home");
-        return true;
-    }
-
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().layout = [this](std::string& error) {
+            auto& home = _page_man.add("home");
+
+            // add a pane to the "home page"
+            auto& pane = containers::pane::add(home);
+            pane.rect().width(300.f).height(300.f);
+
+            // add widgets to "pane" here
+
+            _page_man.show("home");
+            return true;
+        };
+    }
 };
 
 int main() {
