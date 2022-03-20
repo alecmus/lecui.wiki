@@ -34,28 +34,28 @@ public:
 };
 ```
 
-### Override the on_layout virtual method
+### Add a handler for the layout event
 
-The on_layout method is where we add content to the form.
+The layout event handler is where we add content to the form.
 
 ```C++
 #include <liblec/lecui/form.h>
 using namespace liblec::lecui;
 
 class sample_form : public form {
-    bool on_layout(std::string& error) override {
-        return true;
-    }
-
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().layout = [this](std::string& error) {
+            return true;
+        };
+    }
 };
 ```
 
 Things to note:
-1. The on_layout method takes only one parameter, a string. If an error occurs it is written back to this string.
-2. The on_layout() method returns a boolean. If the method is successful true is returned and if not false is returned (in which case error information must be written to the parameter we just mentioned).
+1. The layout event handler takes only one parameter, a string. If an error occurs it is written back to this string.
+2. The layout event returns a boolean. If the method is successful true is returned and if not false is returned (in which case error information must be written to the parameter we just mentioned).
 
 ### Add a page to the form and show it
 
@@ -68,15 +68,15 @@ using namespace liblec::lecui;
 class sample_form : public form {
     page_manager _page_man{ *this };
 
-    bool on_layout(std::string& error) override {
-        auto& home = _page_man.add("home");
-        _page_man.show("home");
-        return true;
-    }
-
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().layout = [this](std::string& error) {
+            auto& home = _page_man.add("home");
+            _page_man.show("home");
+            return true;
+        };
+    }
 };
 ```
 
@@ -98,21 +98,21 @@ using namespace liblec::lecui;
 class sample_form : public form {
     page_manager _page_man{ *this };
 
-    bool on_layout(std::string& error) override {
-        auto& home = _page_man.add("home");
-
-        auto& label = widgets::label::add(home);
-        label
-            .text("This is a simple label")
-            .rect().left(10.f);
-
-        _page_man.show("home");
-        return true;
-    }
-
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().layout = [this](std::string& error) {
+            auto& home = _page_man.add("home");
+
+            auto& label = widgets::label::add(home);
+            label
+                .text("This is a simple label")
+                .rect().left(10.f);
+
+            _page_man.show("home");
+            return true;
+        };
+    }
 };
 ```
 Things to note:
