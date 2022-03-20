@@ -13,32 +13,32 @@ using namespace liblec::lecui;
 class sample_form : public form {
     page_manager _page_man{ *this };
 
-    bool on_layout(std::string& error) override {
-        auto& home = _page_man.add("home");
-
-        auto& label = widgets::label::add(home, "my_label");
-        label
-            .text("This is a simple label and we shall group it with a button")
-            .rect(rect()
-                .left(10.f)
-                .right(home.size().get_width() - 10.f)
-                .top(10.f)
-                .height(20.f));
-
-        auto& button = widgets::button::add(home, "my_button");
-        button.text("Button")
-            .rect().snap_to(label.rect(), rect::snap_type::bottom_left, 10.f);
-
-        auto& group = containers::group::add(home);
-        group.widgets({ "my_label", "my_button" });
-
-        _page_man.show("home");
-        return true;
-    }
-
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().layout = [this](std::string& error) {
+            auto& home = _page_man.add("home");
+
+            auto& label = widgets::label::add(home, "my_label");
+            label
+                .text("This is a simple label and we shall group it with a button")
+                .rect(rect()
+                    .left(10.f)
+                    .right(home.size().get_width() - 10.f)
+                    .top(10.f)
+                    .height(20.f));
+
+            auto& button = widgets::button::add(home, "my_button");
+            button.text("Button")
+                .rect().snap_to(label.rect(), rect::snap_type::bottom_left, 10.f);
+
+            auto& group = containers::group::add(home);
+            group.widgets({ "my_label", "my_button" });
+
+            _page_man.show("home");
+            return true;
+        };
+    }
 };
 
 int main() {
