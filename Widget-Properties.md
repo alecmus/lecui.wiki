@@ -13,36 +13,36 @@ class sample_form : public form {
     controls _ctrls{ *this };
     dimensions _dim{ *this };
 
-    bool on_initialize(std::string& error) override {
-        // prevent form resizing
-        _ctrls.allow_resize(false);
-
-        // set the form's dimensions
-        _dim.set_size(size().width(300.f).height(250.f));
-        return true;
-    }
-
-    bool on_layout(std::string& error) override {
-        auto& home = _page_man.add("home");
-
-        // rectangle of same size as the home page
-        const auto& page_rect = rect().size(home.size());
-
-        // add button to the page
-        auto& button = widgets::button::add(home, "sample_button");
-
-        // set the button's text and center the button to the page using the .place() method
-        button
-            .text("Button")
-            .rect().place(page_rect, 50.f, 50.f);
-        
-        _page_man.show("home");
-        return true;
-    }
-
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().initialize = [this](std::string& error) {
+            // prevent form resizing
+            _ctrls.allow_resize(false);
+
+            // set the form's dimensions
+            _dim.set_size(size().width(300.f).height(250.f));
+            return true;
+        };
+
+        events().layout = [this](std::string& error) {
+            auto& home = _page_man.add("home");
+
+            // rectangle of same size as the home page
+            const auto& page_rect = rect().size(home.size());
+
+            // add button to the page
+            auto& button = widgets::button::add(home, "sample_button");
+
+            // set the button's text and center the button to the page using the .place() method
+            button
+                .text("Button")
+                .rect().place(page_rect, 50.f, 50.f);
+        
+            _page_man.show("home");
+            return true;
+        };
+    }
 };
 
 int main() {
@@ -81,38 +81,6 @@ class sample_form : public form {
     controls _ctrls{ *this };
     dimensions _dim{ *this };
 
-    bool on_initialize(std::string& error) override {
-        // prevent form resizing
-        _ctrls.allow_resize(false);
-
-        // set the form's dimensions
-        _dim.set_size(size().width(350.f).height(200.f));
-        return true;
-    }
-
-    bool on_layout(std::string& error) override {
-        auto& home = _page_man.add("home");
-
-        // rectangle of same size as the home page
-        const auto& page_rect = rect().size(home.size());
-
-        // add button to the page
-        auto& button = widgets::button::add(home, "sample_button");
-
-        // set the button's text and center the button to the page using the .place() method
-        button
-            .text("Button")
-            .rect().place(page_rect, 50.f, 50.f);
-
-        // add an action handler
-        button.events().action = [&]() {
-            sample_handler();
-        };
-        
-        _page_man.show("home");
-        return true;
-    }
-
     void sample_handler() {
         try {
             // get a reference to the button using its path
@@ -131,7 +99,39 @@ class sample_form : public form {
 
 public:
     sample_form() :
-        form("Sample Form") {}
+        form("Sample Form") {
+        events().initialize = [this](std::string& error) {
+            // prevent form resizing
+            _ctrls.allow_resize(false);
+
+            // set the form's dimensions
+            _dim.set_size(size().width(350.f).height(200.f));
+            return true;
+        };
+
+        events().layout = [this](std::string& error) {
+            auto& home = _page_man.add("home");
+
+            // rectangle of same size as the home page
+            const auto& page_rect = rect().size(home.size());
+
+            // add button to the page
+            auto& button = widgets::button::add(home, "sample_button");
+
+            // set the button's text and center the button to the page using the .place() method
+            button
+                .text("Button")
+                .rect().place(page_rect, 50.f, 50.f);
+
+            // add an action handler
+            button.events().action = [&]() {
+                sample_handler();
+            };
+        
+            _page_man.show("home");
+            return true;
+        };
+    }
 };
 
 int main() {
